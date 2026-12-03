@@ -1,0 +1,11 @@
+{{- /* Usage: partial "project-links.html" (dict "page" . "size" 18) */ -}}
+{{- with .page.Params.github -}}
+<a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="project-icon" title="View Source on GitHub" aria-label="View source on GitHub">
+    {{ partial "icon.html" (dict "name" "github" "size" $.size) }}
+</a>
+{{- end -}}
+{{- with .page.Params.live -}}
+<a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="project-icon live-icon" title="View Live Demo" aria-label="View live demo">
+    {{ partial "icon.html" (dict "name" "external" "size" $.size) }}
+</a>
+{{- end -}}

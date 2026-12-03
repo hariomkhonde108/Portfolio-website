@@ -1,0 +1,11 @@
+<section class="education">
+    <h2 class="section-title">Education</h2>
+    <ol class="timeline">
+        {{- range $i, $e := site.Params.education }}
+        <li class="timeline-item{{ if eq $i 0 }} is-current{{ end }}">
+            <h3>{{ $e.degree }}</h3>
+            <div class="meta">{{ $e.school }} <span class="sep">|</span> {{ $e.period }}</div>
+        </li>
+        {{- end }}
+    </ol>
+</section>

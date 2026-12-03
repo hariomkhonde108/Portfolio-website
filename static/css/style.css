@@ -1,11 +1,16 @@
-html, body {
-    overflow-x: hidden; /* Prevents the whole screen from swiping left/right */
-}
+/* =========================================
+   TOKENS
+   ========================================= */
 :root {
     --bg-color: #121212;
     --text-color: #e0e0e0;
+    --text-soft: #c9d1d9;
+    --muted: #8b949e;
+    --border: #333;
     --link-color: #79a6d2;
     --accent: #ffb86c;
+    --panel-bg: rgba(0, 0, 0, 0.3);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     --text-xs: clamp(0.8rem, 0.77rem + 0.12vw, 0.9rem);
     --text-sm: clamp(0.9rem, 0.86rem + 0.18vw, 1rem);
     --text-base: clamp(1rem, 0.94rem + 0.28vw, 1.12rem);
@@ -15,74 +20,33 @@ html, body {
     --text-3xl: clamp(1.9rem, 1.55rem + 1.6vw, 2.7rem);
 }
 
+/* =========================================
+   BASE
+   ========================================= */
+html, body {
+    overflow-x: hidden; /* Prevents the whole screen from swiping left/right */
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     font-size: var(--text-base);
     line-height: 1.7;
-    max-width: 1000px; /* Keeps the text centered and readable */
+    max-width: 1000px;
     margin: 0 auto;
     padding: 2rem;
 }
 
-h1 {
-    font-size: var(--text-3xl) !important;
-    line-height: 1.1;
-}
+h1 { font-size: var(--text-3xl); line-height: 1.1; }
+h2 { font-size: var(--text-2xl); line-height: 1.15; }
+h3 { font-size: var(--text-xl); line-height: 1.2; }
+h4 { font-size: var(--text-lg); line-height: 1.25; }
 
-h2 {
-    font-size: var(--text-2xl) !important;
-    line-height: 1.15;
-}
-
-h3 {
-    font-size: var(--text-xl) !important;
-    line-height: 1.2;
-}
-
-h4 {
-    font-size: var(--text-lg) !important;
-    line-height: 1.25;
-}
-
-p, li {
-    font-size: inherit;
-}
-
-main [style*="font-size"] {
-    font-size: var(--text-sm) !important;
-}
-
-main pre,
-main code,
-main [style*="font-family: monospace"] {
-    font-size: var(--text-sm) !important;
+pre, code {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
     line-height: 1.6;
-}
-
-main section h1,
-main section h2,
-main section h3,
-main section h4,
-main article h1,
-main article h2,
-main article h3,
-main article h4 {
-    letter-spacing: normal;
-}
-
-main a[style*="font-size"] {
-    font-size: var(--text-lg) !important;
-}
-
-main p[style*="font-size"],
-main span[style*="font-size"] {
-    font-size: var(--text-sm) !important;
-}
-
-main button[style*="font-size"] {
-    font-size: var(--text-xs) !important;
 }
 
 a {
@@ -94,31 +58,28 @@ a:hover {
     text-decoration: underline;
 }
 
-nav {
-    margin-bottom: 3rem;
-    display: flex;
-    gap: 1.5rem;
-}
-
-nav a {
-    color: var(--text-color);
-    font-weight: bold;
-}
-/* Header Flexbox Layout */
-header {
+/* =========================================
+   HEADER & FOOTER
+   ========================================= */
+.site-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 3rem;
     flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.site-header nav {
+    display: flex;
     gap: 1.5rem;
 }
 
-header nav {
-    margin-bottom: 0; /* overrides the previous margin */
+.site-header nav a {
+    color: var(--text-color);
+    font-weight: bold;
 }
 
-/* Social Icon Buttons */
 .icon-container {
     display: flex;
     gap: 0.75rem;
@@ -130,7 +91,7 @@ header nav {
     justify-content: center;
     width: 42px;
     height: 42px;
-    border: 1px solid #333;
+    border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--text-color);
     transition: all 0.2s ease;
@@ -143,137 +104,334 @@ header nav {
     text-decoration: none;
 }
 
-
-
-/* =========================================
-   MOBILE RESPONSIVENESS (Screens under 768px)
-   ========================================= */
-@media (max-width: 768px) {
-    /* 1. Reduce the massive desktop padding */
-    body {
-        padding: 1.5rem 1rem;
-    }
-
-    h1 {
-        font-size: clamp(1.9rem, 1.35rem + 1.8vw, 2.45rem) !important;
-    }
-
-    h2 {
-        font-size: clamp(1.45rem, 1.15rem + 1.5vw, 2.1rem) !important;
-    }
-
-    h3 {
-        font-size: clamp(1.2rem, 1rem + 1vw, 1.5rem) !important;
-    }
-
-    h4 {
-        font-size: clamp(1.02rem, 0.96rem + 0.45vw, 1.15rem) !important;
-    }
-
-    /* 2. Stack the header elements so they don't squish */
-    header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.25rem;
-        border-bottom: none; /* Looks cleaner on mobile */
-    }
-
-    /* 3. Allow text navigation links to wrap neatly */
-    header nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-    }
-
-    /* 4. Ensure terminal blocks and the cURL command can be swiped horizontally instead of breaking the screen width */
-    div[style*="monospace"],
-    pre,
-    code {
-        overflow-x: auto;
-        white-space: nowrap;
-        font-size: var(--text-xs) !important;
-        padding: 1rem !important;
-    }
-
-    /* 5. Adjust the footer to stack */
-    footer div {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.9em;
+    opacity: 0.7;
 }
 
-
-
-
-
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
 
 /* =========================================
-   FLOATING DESKTOP SIDEBARS (CENTERED)
+   SHARED SECTIONS
+   ========================================= */
+.section-title,
+.page-title {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    font-size: var(--text-xl);
+    margin-bottom: 1.5rem;
+}
+
+/* Terminal-style panel */
+.terminal {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    line-height: 1.8;
+}
+
+.terminal-output {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    opacity: 0.8;
+}
+
+.prompt-user { color: var(--accent); }
+.prompt-path { color: var(--link-color); }
+
+/* =========================================
+   HOME
+   ========================================= */
+.intro > p:first-of-type {
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.tagline {
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+    font-weight: 500;
+    opacity: 0.8;
+    margin-top: -10px;
+}
+
+.curl-box {
+    margin-top: 2rem;
+}
+
+.curl-hint {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+}
+
+.curl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.curl-row code {
+    color: var(--link-color);
+}
+
+.copy-btn {
+    background: transparent;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: var(--text-color);
+    padding: 0.25rem 0.75rem;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-btn.is-copied {
+    border-color: var(--link-color);
+    color: var(--link-color);
+}
+
+.directory {
+    margin: 3rem 0 4rem;
+}
+
+.directory ul {
+    list-style: none;
+    padding-left: 0;
+    line-height: 2;
+}
+
+/* Education timeline */
+.education {
+    margin-top: 3rem;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0 0 0 0.5rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--border);
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+}
+
+.timeline-item.is-current::before {
+    background: var(--link-color);
+}
+
+.timeline-item h3 {
+    font-size: var(--text-lg);
+    line-height: 1.25;
+    color: #fff;
+    margin: 0;
+    font-weight: 500;
+}
+
+.timeline-item .meta {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    margin-top: 0.25rem;
+}
+
+.timeline-item .sep {
+    color: #555;
+}
+
+/* =========================================
+   LIST & SINGLE PAGES
+   ========================================= */
+.entry-list {
+    list-style: none;
+    padding: 0;
+}
+
+.entry-list li {
+    margin-bottom: 1.5rem;
+}
+
+.entry-title {
+    font-size: var(--text-lg);
+    font-weight: bold;
+}
+
+.entry-date {
+    font-size: var(--text-sm);
+    opacity: 0.5;
+    margin-left: 10px;
+}
+
+.entry-summary {
+    margin: 0.25rem 0 0 1.25rem;
+    opacity: 0.8;
+}
+
+.project-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.75rem;
+    vertical-align: -3px;
+}
+
+.article-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.article-header h1 {
+    margin: 0;
+}
+
+.article-header .project-links {
+    gap: 0.75rem;
+    margin: 6px 0 0;
+}
+
+.article-meta {
+    font-size: var(--text-sm);
+    opacity: 0.7;
+    margin-top: 0.5rem;
+}
+
+.content {
+    margin-top: 2rem;
+}
+
+.project-icon {
+    display: inline-flex;
+    color: var(--muted);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* slight spring */
+}
+
+.project-icon:hover {
+    color: #fff;
+    transform: scale(1.2) translateY(-2px);
+}
+
+.live-icon:hover {
+    color: var(--link-color);
+}
+
+/* Blog placeholder */
+.coming-soon {
+    text-align: center;
+    margin-top: 5vh;
+}
+
+.coming-soon h1 {
+    letter-spacing: 2px;
+    margin-bottom: 0;
+}
+
+.coming-soon-hint {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    opacity: 0.6;
+    margin-bottom: 2rem;
+}
+
+.ascii-art {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    text-align: left;
+    line-height: 1.1;
+    opacity: 0.8;
+    user-select: none;
+}
+
+/* 404 */
+.not-found {
+    text-align: center;
+    margin-top: 10vh;
+}
+
+.not-found h1 {
+    font-size: 4rem;
+    color: var(--accent);
+    margin-bottom: 0;
+}
+
+.not-found-error {
+    font-family: var(--mono);
+    font-size: var(--text-2xl);
+    opacity: 0.8;
+}
+
+.not-found-hint {
+    margin: 2rem 0 3rem;
+    opacity: 0.7;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--link-color);
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* =========================================
+   FLOATING DESKTOP SIDEBARS
    ========================================= */
 .floating-left, .floating-right {
     position: fixed;
     top: 50%;
-    transform: translateY(-50%); /* This mathematically centers it on the Y-axis */
+    transform: translateY(-50%);
     z-index: 10;
-    display: none; /* Hidden by default, shown on desktop */
+    display: none; /* shown on wide screens below */
 }
 
-.floating-left {
-    left: 40px;
-}
-
-.floating-right {
-    right: 40px;
-}
+.floating-left { left: 40px; }
+.floating-right { right: 40px; }
 
 .social-links-vertical, .email-vertical {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1.5rem;
-}
-
-/* Note: The bottom ::after lines were removed to keep the centered look clean */
-
-.social-links-vertical a {
-    color: #8b949e;
-    transition: all 0.2s ease;
-}
-
-.social-links-vertical a:hover {
-    color: var(--link-color);
-    transform: translateY(-3px) scale(1.1); /* Added a slight scale for a more tactile hover */
-}
-
-.email-vertical a {
-    writing-mode: vertical-rl;
-    font-family: monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    color: #8b949e;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.email-vertical a:hover {
-    color: var(--link-color);
-    transform: translateY(-3px);
-}
-
-/* Only show on screens wider than 1200px */
-@media (min-width: 1200px) {
-    .floating-left, .floating-right {
-        display: block;
-    }
-}
-/* The vertical tail line (restored) */
-.social-links-vertical::after, .email-vertical::after {
-    content: "";
-    display: block;
-    width: 1px;
-    height: 90px;
-    background-color: #333; /* Darkened slightly to match your borders */
-    margin-top: 1rem;
 }
 
 /* Symmetrical top and bottom tracking lines */
@@ -283,40 +441,45 @@ header nav {
     display: block;
     width: 1px;
     height: 60px;
-    background-color: #333;
+    background-color: var(--border);
 }
 
 .social-links-vertical::before, .email-vertical::before { margin-bottom: 1rem; }
 .social-links-vertical::after, .email-vertical::after { margin-top: 1rem; }
 
+.social-links-vertical a {
+    color: var(--muted);
+    transition: all 0.2s ease;
+}
 
+.social-links-vertical a:hover {
+    color: var(--link-color);
+    transform: translateY(-3px) scale(1.1);
+}
 
+.email-vertical a {
+    writing-mode: vertical-rl;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    transition: all 0.2s ease;
+}
 
+.email-vertical a:hover {
+    color: var(--link-color);
+    text-decoration: none;
+    transform: translateY(-3px);
+}
+
+@media (min-width: 1200px) {
+    .floating-left, .floating-right {
+        display: block;
+    }
+}
 
 /* =========================================
-   PROJECT ICON HOVER EFFECTS
-   ========================================= */
-.project-icon {
-    color: #8b949e; /* Default inactive gray */
-    display: inline-flex;
-    /* This specific cubic-bezier gives it a slight bouncy spring effect */
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-}
-
-.project-icon:hover {
-    color: #fff; /* Lights up white */
-    transform: scale(1.2) translateY(-2px); /* Scales up and moves up slightly */
-}
-
-.live-icon:hover {
-    color: var(--link-color); /* Makes the live link pop in your accent color instead of white */
-}
-
-
-
-
-/* =========================================
-   HIDE ON MOBILE UTILITY
+   UTILITIES
    ========================================= */
 .hide-on-mobile {
     display: none;
@@ -324,38 +487,49 @@ header nav {
 
 @media (min-width: 768px) {
     .hide-on-mobile {
-        display: block; /* or 'flex' depending on your layout, block works for standard divs */
+        display: block;
     }
 }
 
 /* =========================================
-   SQUARE PROFILE AVATAR (RIGHT SIDE)
+   MOBILE (under 768px)
    ========================================= */
-/*
-.profile-avatar-square {
-    width: 110px;
-    height: 110px;
-    border-radius: 8px;
-    object-fit: cover;
-    border: 1px solid #333;
-    background-color: #0d1117;
-    filter: grayscale(100%) contrast(1.1);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    flex-shrink: 0;
-}
-*/
-
-/* .profile-avatar-square:hover {
-    filter: grayscale(0%) contrast(1);
-    border-color: var(--link-color);
-    transform: scale(1.03);
-} */
-
-/* Optional: Make it stack vertically on small mobile screens 
 @media (max-width: 768px) {
-    div[style*="justify-content: space-between"] {
-        flex-direction: column-reverse;
-        align-items: flex-start !important;
+    body {
+        padding: 1.5rem 1rem;
     }
-} 
-*/
+
+    h1 { font-size: clamp(1.9rem, 1.35rem + 1.8vw, 2.45rem); }
+    h2, .tagline { font-size: clamp(1.45rem, 1.15rem + 1.5vw, 2.1rem); }
+    h3, .section-title { font-size: clamp(1.2rem, 1rem + 1vw, 1.5rem); }
+    h4 { font-size: clamp(1.02rem, 0.96rem + 0.45vw, 1.15rem); }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .site-header nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    /* Let wide terminal content scroll instead of breaking the layout */
+    .terminal {
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: var(--text-xs);
+        padding: 1rem;
+    }
+
+    pre {
+        overflow-x: auto;
+    }
+
+    .site-footer,
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

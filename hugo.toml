@@ -1,3 +1,29 @@
 baseURL = 'https://hariomkhonde.vercel.app/'
 languageCode = 'en-us'
-title = 'HK'
+title = 'Hariom Khonde'
+
+[params]
+  author = 'Hariom Khonde'
+  tagline = 'Software Engineer'
+  description = 'Backend systems, ML pipelines, and distributed architecture.'
+  image = 'images/profile.jpg'
+  email = 'hariomkhonde@gmail.com'
+  github = 'https://github.com/hariomkhonde108'
+  linkedin = 'https://linkedin.com/in/hariom-khonde'
+  x = 'https://x.com/Hariom_Khonde'
+
+# Rendered by layouts/partials/education.html; the first entry is highlighted.
+[[params.education]]
+  degree = 'B.Tech in Computer Science and Engineering'
+  school = 'PES University (RR Campus)'
+  period = 'Aug 2023 - Jul 2027'
+
+[[params.education]]
+  degree = 'Pre-University Course (Science)'
+  school = 'Diamond PU Science College'
+  period = 'Graduated 2023'
+
+[[params.education]]
+  degree = '10th Standard (SSLC)'
+  school = 'Rajrashi Shahu Residential School'
+  period = 'Graduated 2021'

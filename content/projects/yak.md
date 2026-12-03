@@ -1,7 +1,7 @@
 ---
 title: "YAK - Yet Another Kafka"
 date: 2025-01-01
-github: "https://github.com/hariomkhonde108/yak"
+github: "https://github.com/hariomkhonde108/Yet_Another_Kafka-YAK"
 draft: false
 tags: ["Python", "FastAPI", "Redis", "Distributed Systems"]
 ---

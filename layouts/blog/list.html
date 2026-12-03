@@ -1,4 +1,18 @@
 {{ define "main" }}
+{{ if .Pages }}
+    <section>
+        <h1 class="page-title">{{ .Title }}</h1>
+        <ul class="entry-list">
+            {{- range .Pages }}
+            <li>
+                <a href="{{ .Permalink }}" class="entry-title">&gt; {{ .Title }}</a>
+                <span class="entry-date">{{ .Date.Format "Jan 2006" }}</span>
+                <p class="entry-summary">{{ .Summary }}</p>
+            </li>
+            {{- end }}
+        </ul>
+    </section>
+{{ else }}
     <section class="coming-soon">
         <h1>COMING SOON</h1>
         <p class="coming-soon-hint">&gt; drafting_technical_writeups.sh</p>
@@ -19,4 +33,5 @@
   \______(_______;;;)__;;;)
 </pre>
     </section>
+{{ end }}
 {{ end }}

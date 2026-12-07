@@ -3,6 +3,7 @@ title: "OmniStream"
 date: 2026-01-01
 github: "https://github.com/hariomkhonde108/Omnistream"
 live: "https://omnistream-flame.vercel.app/"
+description: "A Go and React meeting room that turns live audio into transcripts with Whisper and meeting summaries with Llama 3."
 draft: false
 tags: ["Golang", "Kafka", "PostgreSQL", "Docker", "Llama 3"]
 ---

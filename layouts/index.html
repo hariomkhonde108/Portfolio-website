@@ -1,11 +1,26 @@
 {{ define "main" }}
     <section class="intro">
-        <h1>{{ site.Params.author }}</h1>
-        <p class="tagline">Aspiring Software Engineer | Backend &amp; Distributed Systems</p>
+        <div class="profile-hero">
+            <div>
+                <p class="location">Bengaluru, India</p>
+                <h1>{{ site.Params.author }}</h1>
+                <p>I build distributed systems. My projects explore how messages survive a leader failure and how meeting audio becomes a transcript and summary.</p>
+                <p>Final-year computer science student at PES University.</p>
+                <a class="next-role" href="{{ relref . "/experience/idfc-first-bank" }}">Incoming SWE Intern at IDFC FIRST Bank &rarr;</a>
+            </div>
+            <img src="{{ site.Params.image | relURL }}" alt="Hariom Khonde" class="portrait">
+        </div>
 
-        <p>
-            I am a Final year Computer Science student at PES University specializing in distributed systems, backend architecture, and machine learning integration. I focus on building highly scalable, fault-tolerant systems and optimizing data pipelines for real-time applications.
-        </p>
+        <h2 class="section-title">Selected projects</h2>
+        <div class="project-grid">
+            {{ range (where site.RegularPages "Section" "projects").ByDate.Reverse }}
+            <article class="project-card">
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a></h3>
+                <p>{{ .Description }}</p>
+                <small>{{ delimit (first 3 .Params.tags) " / " }}</small>
+            </article>
+            {{ end }}
+        </div>
 
         <div class="terminal">
             <span class="prompt-user">hariom@khonde</span>:<span class="prompt-path">~/stack</span>$ cat core_technologies.yml

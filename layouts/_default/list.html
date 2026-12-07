@@ -6,7 +6,7 @@
             {{- range .Pages }}
             <li>
                 <a href="{{ .Permalink }}" class="entry-title">&gt; {{ .Title }}</a>
-                <span class="entry-date">{{ with .Params.status }}{{ . }}{{ else }}{{ .Date.Format "Jan 2006" }}{{ end }}</span>
+                <span class="entry-date">{{ .Date.Format "Jan 2006" }}</span>
                 <span class="project-links">{{ partial "project-links.html" (dict "page" . "size" 18) }}</span>
                 <p class="entry-summary">{{ .Summary }}</p>
             </li>

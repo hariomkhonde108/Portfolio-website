@@ -533,27 +533,3 @@ a:hover {
         justify-content: center;
     }
 }
-
-.profile-hero {
-    display: grid;
-    grid-template-columns: 1fr minmax(120px, 23%);
-    gap: clamp(1rem, 4vw, 3rem);
-    align-items: center;
-    padding: clamp(1.25rem, 4vw, 3rem);
-    background: radial-gradient(ellipse at top right, #293b45, #182025 65%);
-    border: 1px solid #37464e;
-    border-radius: 1rem;
-    margin-bottom: 2.5rem;
-}
-.profile-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: -.055em; margin: .3em 0; }
-.location, .project-card small { color: #afc7cd; font-family: var(--mono); }
-.portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
-.next-role { display: inline-block; color: var(--accent); font-weight: 650; }
-.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
-.project-card { padding: 1.3rem; border: 1px solid #394348; border-top: 3px solid #79a6a7; border-radius: .5rem; background: #191d20; }
-.project-card h3 { margin: 0; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (max-width: 620px) {
-    .profile-hero, .project-grid { grid-template-columns: 1fr; }
-    .portrait { width: 76px; grid-row: 1; }
-}

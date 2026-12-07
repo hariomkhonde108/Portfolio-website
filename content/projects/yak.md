@@ -2,7 +2,6 @@
 title: "YAK - Yet Another Kafka"
 date: 2025-01-01
 github: "https://github.com/hariomkhonde108/Yet_Another_Kafka-YAK"
-description: "What happens when a broker loses its leader? YAK uses follower acknowledgments to keep committed messages consistent across a failover."
 draft: false
 tags: ["Python", "FastAPI", "Redis", "Distributed Systems"]
 ---

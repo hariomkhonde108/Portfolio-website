@@ -12,7 +12,6 @@
     "infrastructure": ["Docker", "Kubernetes", "Apache Kafka", "MinIO", "AWS"],
     "databases": ["PostgreSQL", "Redis", "MySQL", "MongoDB"]
   },
-  "upcomingRole": {"title": "Software Engineering Intern", "company": "IDFC FIRST Bank"},
   "projects": [
     {
       "name": "OmniStream",
@@ -28,6 +27,6 @@
   "contact": {
     "github": "https://github.com/hariomkhonde108",
     "linkedin": "https://linkedin.com/in/hariom-khonde",
-    "x": "https://x.com/untrained_llm"
+    "x": "https://x.com/Hariom_Khonde"
   }
 }
